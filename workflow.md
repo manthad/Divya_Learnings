@@ -108,11 +108,11 @@ flowchart TD
 | **Run locally** | `uvicorn main:app --reload` | `python manage.py runserver` |
 
 **Notes to read first:**
-- [FastAPI Notes](fastapi_notes.md) — framework concepts, routes, params, Pydantic
+- [FastAPI Notes](fastapi/fastapi_notes.md) — framework concepts, routes, params, Pydantic
 - [main.py explained](main.py.md) — line-by-line breakdown of FastAPI entry point
 - [app.py explained](app.py.md) — modular route structure
-- [Django Notes](django_notes.md) — models, views, templates, commands
-- [Poll App Django](pollapp_django.md) — real project walkthrough
+- [Django Notes](django/django_notes.md) — models, views, templates, commands
+- [Poll App Django](pollapp/pollapp_django.md) — real project walkthrough
 
 ---
 
@@ -128,13 +128,13 @@ Output: Docker Image  (docker build -t myapp .)
 
 | File | What it does |
 |------|-------------|
-| [Docker Concepts](docker.md) | What Docker is, image vs container, commands |
+| [Docker Concepts](docker/docker.md) | What Docker is, image vs container, commands |
 | [requirements.md](requirements.md) | Python dependencies list fed into Dockerfile |
-| [Generic Dockerfile](dockerfile.md) | Base template for Python apps |
-| [FastAPI Dockerfile](fastapidockerfile.md) | `FROM python` → `COPY` → `RUN pip install` → `CMD uvicorn` |
-| [Django Dockerfile](djangodockerfile.md) | `FROM python` → `COPY` → `RUN pip install` → `CMD gunicorn` |
-| [Poll App Dockerfile](polldockerfile.md) | Multi-stage build for Django Poll App |
-| [.dockerignore](dockerignore.md) | Excludes `__pycache__`, `.pyc`, `.env` from image |
+| [Generic Dockerfile](docker/dockerfile.md) | Base template for Python apps |
+| [FastAPI Dockerfile](fastapi/fastapidockerfile.md) | `FROM python` → `COPY` → `RUN pip install` → `CMD uvicorn` |
+| [Django Dockerfile](django/djangodockerfile.md) | `FROM python` → `COPY` → `RUN pip install` → `CMD gunicorn` |
+| [Poll App Dockerfile](pollapp/polldockerfile.md) | Multi-stage build for Django Poll App |
+| [.dockerignore](docker/dockerignore.md) | Excludes `__pycache__`, `.pyc`, `.env` from image |
 
 **Key inputs → outputs:**
 - `requirements.md` → gets `COPY`-ed into image, then `RUN pip install -r requirements.txt`
@@ -155,9 +155,9 @@ Output: Running container at localhost:PORT (verified before pushing)
 
 | File | What it does |
 |------|-------------|
-| [Docker Concepts](docker.md) | `docker run`, `docker ps`, `docker logs` commands |
-| [Poll App docker-compose](polldocker-compose.yml.md) | Input: Django image + Postgres image → Output: both running, app connected to DB |
-| [WordPress docker-compose](wordpressdocker-compose.yml.md) | Input: WordPress image + MySQL image → Output: full WordPress stack |
+| [Docker Concepts](docker/docker.md) | `docker run`, `docker ps`, `docker logs` commands |
+| [Poll App docker-compose](pollapp/polldocker-compose.yml.md) | Input: Django image + Postgres image → Output: both running, app connected to DB |
+| [WordPress docker-compose](wordpress/wordpressdocker-compose.yml.md) | Input: WordPress image + MySQL image → Output: full WordPress stack |
 
 **When to use docker-compose vs docker run:**
 - Single app (no DB) → `docker run`
@@ -193,8 +193,8 @@ Output: Docker image pushed to Docker Hub (e.g., manthad/fastapi-demo:latest)
 
 | File | What it does |
 |------|-------------|
-| [FastAPI CI Actions](fastapiactionsapi.md) | Trigger: push to `test` branch → builds image → pushes to Docker Hub |
-| [Django CI Actions](djangoactions.md) | Trigger: push → builds Django image → pushes to Docker Hub |
+| [FastAPI CI Actions](fastapi/fastapiactionsapi.md) | Trigger: push to `test` branch → builds image → pushes to Docker Hub |
+| [Django CI Actions](django/djangoactions.md) | Trigger: push → builds Django image → pushes to Docker Hub |
 
 **Secrets needed (stored in GitHub repo settings):**
 - `DOCKER_USERNAME` / `FASTAPI_USERNAME`
@@ -222,10 +222,10 @@ Output: App running on EC2_PUBLIC_IP:8000
 
 | File | What it does |
 |------|-------------|
-| [FastAPI AWS Deploy Actions](fastapiawsactions.md) | SSH → docker pull → docker run on EC2 |
-| [AWS Deploy Actions](awsactions.yml.md) | Generic EC2 deploy workflow |
-| [Django Build & Deploy](django_build_deply.md) | Full Django pipeline: build image + deploy to EC2 |
-| [AWS Notes](aws.md) | EC2, VPC, Security Groups, IAM concepts |
+| [FastAPI AWS Deploy Actions](fastapi/fastapiawsactions.md) | SSH → docker pull → docker run on EC2 |
+| [AWS Deploy Actions](aws/awsactions.yml.md) | Generic EC2 deploy workflow |
+| [Django Build & Deploy](django/django_build_deply.md) | Full Django pipeline: build image + deploy to EC2 |
+| [AWS Notes](aws/aws.md) | EC2, VPC, Security Groups, IAM concepts |
 
 **Secrets needed:**
 - `EC2_HOST` — public IP of EC2
@@ -249,8 +249,8 @@ Output: App running 24/7 on AWS even when your laptop is off
 
 | File | What it does |
 |------|-------------|
-| [ECS Django Notes](ecs_djangonotes.md) | Step-by-step: cluster → task def → service → run |
-| [AWS Notes](aws.md) | ECS, Fargate, VPC, IAM concepts |
+| [ECS Django Notes](django/ecs_djangonotes.md) | Step-by-step: cluster → task def → service → run |
+| [AWS Notes](aws/aws.md) | ECS, Fargate, VPC, IAM concepts |
 
 **Key difference from EC2:** ECS manages the container lifecycle — restarts on failure, scales on load. EC2 you manage manually.
 
@@ -294,10 +294,10 @@ Output: EC2 instance / EKS cluster / GKE cluster / VPC / Subnets created
 
 | File | What it does |
 |------|-------------|
-| [Terraform Basics](terraform_notes.md) | Input: main.tf → Output: cloud infra (EC2, VPC, SG, S3) |
-| [K8s + Terraform](k8sterraform.md) | Input: k8s.tf + main.tf → Output: GKE/EKS cluster + deployment + service |
-| [FastAPI + K8s + Helm + Terraform](terraformfastapi.md) | Input: helm provider block → Output: Helm release inside K8s via Terraform |
-| [AWS Notes](aws.md) | The cloud where Terraform creates resources |
+| [Terraform Basics](terraform/terraform_notes.md) | Input: main.tf → Output: cloud infra (EC2, VPC, SG, S3) |
+| [K8s + Terraform](terraform/k8sterraform.md) | Input: k8s.tf + main.tf → Output: GKE/EKS cluster + deployment + service |
+| [FastAPI + K8s + Helm + Terraform](terraform/terraformfastapi.md) | Input: helm provider block → Output: Helm release inside K8s via Terraform |
+| [AWS Notes](aws/aws.md) | The cloud where Terraform creates resources |
 | [GCP Notes](gcp.md) | Alternative cloud — GKE cluster management |
 
 **Terraform flow inside a project:**
@@ -345,6 +345,6 @@ Real infrastructure created on AWS/GCP
 | [Road Map](road_map.md) | Before starting — shows the full learning path phase by phase |
 | [Summary Notes](summary_notes.md) | After building — what was built and what a DevOps engineer does daily |
 | [Bash Script](bash_script.md) | Any phase — automating repetitive shell commands |
-| [Claude Notes](claude_notes.md) | AI-assisted development — what Claude vs Claude Code does |
+| [Claude Notes](claude/claude_notes.md) | AI-assisted development — what Claude vs Claude Code does |
 | [Interview Answers](interview.md) | After learning — CI/CD, Docker, K8s Q&A for job interviews |
 | [Jekyll Notes](jekyll_notes.md) | Publishing notes as a GitHub Pages static site |

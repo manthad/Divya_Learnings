@@ -1,79 +1,73 @@
-## First:
-- We learnt what is API or REST API and how can we create API using FASTAPI framework.
-- Learnt how to dockerize the FASTAPI application using Dockerfile and pushed it to GIT and then to Docker Hub using GITHUB ACTIONS (created push and deploy workflows).
-- Finally we deployed the dockerized FASTAPI application to AWS EC2 instance using GITHUB ACTIONS.
-## Then:
-- We learnt what is DJANGO framework and how it is different from FASTAPI (deals with API) i.e. it can deal with the database(deals with app front end, back end).
-- Learnt how to create a DJANGO project and app using commands.
-- Finally we deployed the DJANGO application to AWS ECS using DOCKER and GITHUB ACTIONS.
+# What I practised: development to deployment
 
-## Summary notes  
-These are the summary notes of what all we have learnt till now in FASTAPI and DJANGO along with ECS deployment.
+## My learning sequence
 
+1. Built REST API exercises with FastAPI, Dockerized them, and used GitHub Actions to build/push images and deploy to AWS EC2.
+2. Learned Django project/app commands and the framework's models, views, templates, and database support. Practised deployment to ECS using Docker and Actions.
+3. Used backup files to restore an existing app/database on a new EC2 instance, then checked that old data appeared.
 
-### SECOND:
-- We learnt how to backup the application using existing backup files and restoring it in a new EC2 instance and all the commands related in both local and in EC2 instance.
+FastAPI can also use databases; Django is not the only framework with that capability.
 
+## The workflow I want to remember
 
-## Understanding:
-What my understanding is for any devops engineer when he visits to a new company below are the basic things that he need to work on irrespective of what kind of the application is 
+**Code → run locally → package → test containers → build/push in CI → deploy → verify → maintain backups.**
 
-1.⁠ ⁠Developer gives the updated code including front end, backend and db via github
+| Step | What I do | Why |
+| --- | --- | --- |
+| Get code | Pull the agreed Git revision and read setup instructions. | Know exactly what is being deployed. |
+| Run locally | Install dependencies and use the project's command, such as `npm start` or `python manage.py runserver`. | Separate app/setup failures from container failures. |
+| Containerize | Write Dockerfiles; install dependencies such as those in `requirements.txt`. Use Compose for related services when useful. | Reproduce the runtime setup. |
+| Automate | Add YAML under `.github/workflows/` with intended push/PR triggers and build/test/push steps. | Reduce repeated manual work. |
+| Deploy | Pull/run the image on EC2 or update the target service. | Release the chosen version. |
+| Verify | Check logs, service health, public IP/domain, and actual endpoints. | A green workflow does not prove the app works. |
+| Restore | Copy the required backups/configuration and validate recovered records. | Confirm recovery rather than just importing a file. |
 
-2.⁠ ⁠As a devops engineer i have to pull the code from git and then check first locally whther it is working or not using basic commands like npm start or python runserver etc
+Developers own app logic; I investigate Docker, pipeline, infrastructure, and deployment issues in my scope. Some failures need joint investigation.
 
-3.⁠ ⁠After that i need to create a docker image for it which includes copying of all the code in docker and install all the necessary steps which is to be added under requirements.txt file and then if possible write docker compose to consolidate all the 3 services and do docker compose up and check if the app is runing correctly in docker.
+## Nemani restoration exercise
 
-4.⁠ ⁠If everything is good i need to do build and deploy using git hub actions by creating a .gihub/workflows in which i write yml file and it creates  workflow when push or any action based on what we write.
+**Memory cue:** database first, app files/configuration next, web server routes requests to the app.
 
-5.⁠ ⁠Once it is done i need to check it in aws ec2 instance by checking it with the public ip of the ec2 and the url extensions if mentioned.
+1. On EC2, install the required PHP, Nginx, and SQL services.
+2. Create the database and a suitably permitted user; import the SQL backup.
+3. Copy app files, for example with `scp`, and place them under the intended `/var/www/` app directory.
+4. Update the actual project's database configuration. The original note named `/var/www/sites/default/settings.py`; verify that path because a PHP app may use a different config file.
+5. Configure Nginx and appropriate file ownership/permissions.
+6. Check Nginx syntax, enable the site, and verify the restored app/data.
 
-6.⁠ ⁠In case if any backup or restore need to be done i need to take the back up file and restore it using few cmmands and push the same into the ec2 and validate whether im able to see the old data instead of a fresh one
+SSH runs commands on EC2; `scp` copies files between machines. `home/ubuntu` and `/var/www/` are different directories.
 
-## What I Do?
-- I write dockerfile, docker compose files, terraform if necessary or github actions yml files where i write on push or pull then the only part developer does is just push the code using git push then automatcially they go and check the actions workflow whether it is pass or fail.
+Example Nginx site file, `/etc/nginx/sites-available/myapp`:
 
-- If that doesnt pass based on their requirement they will correc their code. But if there is anything wrong from our end we have to modfiy our yml files ami i right does this means like creating pipelines and used by the dev
-
-
-
-## Nemani summary:
-1. Install all the front end, backend and db based on app in my case it is php, nginx and sql and start it 
-2. logged in to sql and created a user with pwd and a db with the backup name and copied the backup.sql file into that db
-3. The database part is done
-4. regarding the nginx go to the var/www/ and add the full code zip file here
-5. Now go to var/www/sites/default/settings.py and change the username, pwd and database names
-5. Now go to the /etc/nginx/sites-available/ and paste the default code for an app to run here
-6. Providing permissions to all the files and folders.
-
-All the above steps do it in ec2 instance using ssh but at home/ubuntu using scp command
-
-
-```bash
-sudo nano /etc/nginx/sites-available/myapp
+```nginx
 server {
     listen 80;
     server_name myapp.local;
-
     root /var/www/myapp;
     index index.php index.html;
 
     location / {
         try_files $uri $uri/ /index.php?$args;
     }
-
     location ~ \.php$ {
         include snippets/fastcgi-php.conf;
         fastcgi_pass unix:/run/php/php8.1-fpm.sock;
     }
-
     location ~ /\.ht {
         deny all;
     }
 }
+```
+
+Match the domain, root, and PHP-FPM socket to the installed project. `php8.1` is the historical example, not a version recommendation.
+
+```sh
+sudo nano /etc/nginx/sites-available/myapp
 sudo ln -s /etc/nginx/sites-available/myapp /etc/nginx/sites-enabled/
 sudo nginx -t
 sudo systemctl restart nginx
 ```
 
-Previous: [Bash Script](bash_script.md)                                   [Back to Table of Contents](index.md)
+Create the symlink only if needed. Restart after the syntax check succeeds.
+
+[Bash notes](bash_script.md) · [Contents](index.md)

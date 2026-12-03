@@ -1,229 +1,76 @@
-# Frugal AI Mentoring — Cycle 1 Check-in
-## Speaker Notes & Facilitation Guide
+# Frugal AI mentoring: Cycle 1 check-in
 
-**Session length:** 60 minutes
-**Format:** Online video call
-**Attendees:** Dhan, Camra, Priti (mentees) + mentoring team
-**Tone reminder:** Warm, low-pressure, encouraging. This is a re-engagement call, not an assessment. Never name missed deadlines or who submitted what. The goal is continuity and a sense of achievement — not pressure.
+Speaker notes for a 60-minute online call with Dhan, Camra, Priti, and the mentoring team.
 
-**Time budget at a glance:**
+**Tone:** warm and low-pressure. Help people reconnect with the work. Do not name missed deadlines, compare submissions, or ask anyone to announce how far behind they are.
 
-| Block | Slides | Time |
-|---|---|---|
-| Opening | 1–3 | 8 min |
-| Week 1 recap | 4–6 | 7 min |
-| Week 2 recap | 7–9 | 9 min |
-| Live exercise | 10–11 | 14 min |
-| Close & diagnostic | 12–14 | 17 min |
-| Buffer | — | 5 min |
+## Time plan
 
-Keep one eye on the clock. If you are running behind, the recap (slides 4–9) is where to compress — the exercise and the diagnostic conversation are the parts that must not be cut.
+| Block | Slides | Minutes |
+| --- | --- | --- |
+| Opening | 1–3 | 8 |
+| Week 1 recap | 4–6 | 7 |
+| Week 2 recap | 7–9 | 9 |
+| Live exercise and sharing | 10–11 | 14 |
+| Schedule, feedback, close | 12–14 | 17, including transition time |
+| Buffer | — | 5 |
 
----
+If time is tight, shorten the recap. Protect the exercise and feedback conversation.
 
-## Slide 1 — Title
-**Time: 1 min**
+## Slides 1–3: reconnect and explain why
 
-Open warmly. Thank them for making the time — acknowledge that everyone is fitting this around a full day job.
+**1. Welcome, 1 minute.** Thank everyone for joining around their jobs. Suggested line: "Today we can revisit the first two weeks and talk about what would help you next."
 
-Set the frame in one sentence: *"This isn't a test or a lecture — it's a chance to catch our breath together, make sure the first two weeks have landed, and hear from you about what would help most going forward."*
+**2. Session purpose, 1.5 minutes.** Catch our breath, make sense of Weeks 1–2, and hear from participants. Everything is familiar material; questions are welcome.
 
-Don't dwell here. Move on while the room is still settling.
+**3. Frugal AI, 5.5 minutes.** Reinforce the point requested by Balaji: commercial AI can be useful, but institutions need to consider cost at scale, hosting/data control, and dependence on a provider's changes. Frugal AI aims for capability HEC can understand, adapt, govern, and sustain. Remember the pillars: **affordable, locally controlled, sustainable**.
 
----
+Optional prompt: "Have you seen an AI subscription cost that would be difficult to scale across a team?" Keep it brief.
 
-## Slide 2 — What this session is
-**Time: 1.5 min**
+## Slides 4–6: Week 1 recap
 
-Walk the three cards left to right. Keep it light.
+**4. Three tools, 2.5 minutes.** Git records changes; GitHub shares the repository; Claude Code helps inspect, explain, and change files. Together: change → save → share → retain the reason. Keep this recap free of command detail.
 
-- *Catch our breath* — "No quiz. If something hasn't clicked yet, today is for fixing that, not flagging it."
-- *Make sense of it* — "We'll go back over Weeks 1 and 2 at a high level, in plain language."
-- *Hear from you* — "The last part of the call is genuinely yours. We want your input on how the rest of this runs."
+**5. One habit, 2 minutes.** "Know what you sent and where it went." Check before pasting or pushing; use sample/public data when unsure. Connect this to Week 2's data-sovereignty discussion.
 
-Land the closing line: everything today, they have already seen — this is just letting it settle.
+**6. Quiet self-check, 2.5 minutes.** Read the slide's five "I can…" statements slowly. Participants reflect privately. If something is "not yet," the extension gives them space; do not request public progress reports.
 
----
+## Slides 7–9: Week 2 recap
 
-## Slide 3 — Powerful tools, fragile ground (the "why")
-**Time: 5.5 min**
+**7. LLM basics, 3 minutes.** A model predicts text tokens from learned patterns; it is not a reliable fact database. Confident wording can still be wrong. Mention the roughly eight-minute 3Blue1Brown video referenced on the slide.
 
-This is the most important slide of the opening. It is the one Balaji specifically asked us to keep reinforcing. Take your time.
+**8. Prompting, 3 minutes.** Define a role, specify output, allow uncertainty, and request sources. Replace "Summarise this policy" with a prompt naming the role, asking for three bullets, and allowing "I don't know." Citations still need checking.
 
-Talking points:
-- Today's commercial AI is genuinely impressive — say so plainly, don't undersell it.
-- But for a public institution it has three problems: it's expensive and the price keeps climbing, it's hosted on someone else's infrastructure (usually overseas), and it changes on a schedule HEC doesn't control.
-- The real question for a national regulator isn't *"can we use AI"* — it's *"can we use it on our own terms."*
-- That's what Frugal AI means: AI capability HEC can understand, adapt, govern, and sustain locally.
+**9. Data trace, 3 minutes.** Follow the example: local document → Claude Code → HEC gateway → external model API over HTTPS → response → Outlook → director. Logs are additional data flows. Check actual hosting regions, retention, and permissions rather than assume the provider always uses one country. Each boundary crossing needs to be understood before choosing a tool for internal data.
 
-Walk the three pillars on the right: affordable, locally controlled, sustainable.
+## Slides 10–11: practise and share
 
-**Optional engagement prompt:** ask one mentee — "Has anyone seen the cost of an AI subscription and thought, that doesn't scale for us?" Let it breathe for a moment, but don't force a long discussion.
+**10. Exercise, 9 minutes:** about 2 minutes setup, 5 minutes work, 2 minutes buffer.
 
----
+1. Open Claude Code and select a short **public** HEC press note, guideline, or webpage.
+2. Prompt with a role, exactly three bullets, and permission to flag uncertainty.
+3. Use no personal or internal HEC data. If setup fails, watch a partner and practise later.
 
-## Slide 4 — Three tools, one workflow (Week 1)
-**Time: 2.5 min**
+The aim is to notice how prompt choices affect the output, not grade participants. Give help quietly; a small overrun is fine.
 
-Plain language only. No commands, no jargon.
+**11. Share, 5 minutes.** Each mentee reads the output, names one prompt choice, and suggests one change or question. Recognize a specific useful choice. If no output was produced, ask what they would try.
 
-- **Git** — a safety net for your files; it remembers every change.
-- **GitHub** — the shared place that work lives; visible to the team, backed up.
-- **Claude Code** — a capable assistant that reads your files, suggests changes, and explains itself.
+## Slides 12–14: schedule, feedback, close
 
-Land the bottom band: together they let you change something, save it, share it, and keep a record of *why* — without losing track.
+**12. Extension, 2 minutes.** Week 2 gets one extra week. Materials and support remain available; no penalty for pacing. Do not introduce Week 3+ content or the old roadmap.
 
-Keep moving — this is recap, not first teaching.
+**13. Feedback, 13 minutes.** Ask, wait, and take notes:
 
----
+- What would you like to be able to do by the programme's end?
+- Where did you get stuck in Weeks 1–2?
+- What change to our approach would help?
 
-## Slide 5 — The one habit worth keeping (Week 1)
-**Time: 2 min**
+Invite each person gently if needed. Ask for concrete outcomes, such as building or understanding something. Tooling, pace, and format are valid feedback. Let a useful conversation run; it shapes Cycles 2–3.
 
-Read the quote aloud, slowly: *"Every time you send something somewhere, know what you sent and where it went."*
+**14. Close, 1 minute.** Thank everyone. Promise a short follow-up email this week; assign no new homework. End on time.
 
-This is the single habit from Week 1 worth carrying forward. Walk the three "in practice" lines: before you paste, before you push, when in doubt use sample or public data.
+## Mentoring-team follow-up
 
-Bridge sentence: *"This habit is exactly what Week 2's sovereignty work builds on — so hold onto it."*
-
----
-
-## Slide 6 — Where you should be (Week 1 outcomes)
-**Time: 2.5 min**
-
-Tone is critical here. Read the intro line out loud: *"No need to say anything out loud — just quietly notice where you are."* This lets anyone who is behind check their own list without being put on the spot.
-
-Read the five "I can…" statements at a calm pace, giving a beat after each.
-
-Close with the soft note: *"If a few of these are still 'not yet' — that is exactly why we've given Week 2 more room. No pressure."*
-
-Do **not** ask anyone to report their status.
-
----
-
-## Slide 7 — What an LLM actually does (Week 2)
-**Time: 3 min**
-
-Three sentences, that's the whole mental model:
-
-1. It predicts the next word — over and over, very fast. That's the trick.
-2. It learned from a lot of text — patterns from books, websites, code. Not a database of facts.
-3. It confabulates when it doesn't know — confident-sounding is not the same as correct.
-
-Spend a moment on point 3 — it's the one that matters most for regulatory work. A plausible wrong answer is more dangerous than an obvious one.
-
-Point to the "Watch this" card: the 3Blue1Brown video, ~8 minutes. *"If you watch one thing this cycle, watch that."*
-
----
-
-## Slide 8 — Prompting is a skill (Week 2)
-**Time: 3 min**
-
-The four patterns: define the role, shape the output, allow "I don't know", ask for citations.
-
-Then walk the before/after on the right — this is the slide that makes it concrete:
-- *Before:* "Summarise this policy." — vague, you'll get something generic.
-- *After:* role defined, output shaped to three bullets, permission to flag uncertainty.
-
-Tell them: this exact "after" prompt is essentially what they'll use in the exercise in two slides' time — so this is a preview.
-
----
-
-## Slide 9 — Sovereignty in one diagram (Week 2)
-**Time: 3 min**
-
-Walk the diagram as a story, following the arrows:
-- You ask Claude Code to read a document on your laptop.
-- It goes through HEC's gateway, crosses the boundary over HTTPS to Anthropic's API — by default in the US.
-- The response comes back.
-- You paste the summary into Outlook → it reaches the director's mailbox.
-- Logs exist at every step — email logs and Anthropic logs are their own data flows.
-
-Point at the dashed boundary line. Land the bottom band: *"Every arrow that crosses that line is a moment your data leaves your control."*
-
-Tie it back: this is the trace from the Week 2 reading and Assignment 2. The point isn't that the tool is unsafe — it's that you don't *know* whether it's safe for a task until you've done the trace.
-
----
-
-## Slide 10 — A small exercise (live activity)
-**Time: 9 min total — ~2 min to set up, ~5 min to work, ~2 min buffer**
-
-This is the "sense of achievement" moment. Make it feel easy and safe.
-
-Set it up:
-- Open Claude Code. Pick any short **public** HEC document — a press note, a public guideline, a webpage.
-- Ask it to summarise in three bullets — but with a system prompt that (1) defines the role, (2) asks for exactly three bullets, (3) invites it to say "I don't know" if unsure.
-
-Stress the guardrails on the right:
-- **Public document only.** No HEC personal or internal data. (Say this clearly — it's the Week 0 data rule in action.)
-- If Claude Code isn't working yet, watch a neighbour — they'll do it themselves later, no problem.
-- There is no wrong output. The interesting part is noticing what changes when the prompt changes.
-
-Then: *"Five minutes on the clock — go."* Stay on the call, mute, let them work. Offer help if someone is stuck. Keep it relaxed — if it runs to six minutes, that's fine.
-
----
-
-## Slide 11 — Let's hear what came back
-**Time: 5 min**
-
-Bring them back. Go around all three mentees, briefly:
-- Read your three bullets aloud — just the output.
-- One thing you tried in the prompt — a line you wrote, a constraint you added.
-- One thing you'd change next time — or a question that came up.
-
-For each person, comment positively on **one** prompting choice — keep it genuine and specific. This is where the small win lands. Don't critique; reinforce.
-
-If someone didn't manage to produce output, that's fine — ask what they would try, and move on warmly.
-
----
-
-## Slide 12 — A small adjustment to the schedule
-**Time: 2 min**
-
-State the Week 2 extension plainly and neutrally — no blame, no apology, just a fact: *"We're extending Week 2 by one week. Everyone is balancing this with a real job — we'd rather you finish confident than rushed."*
-
-Walk "what stays the same": we're here, email anytime; the materials don't change; no penalty for going at your own pace.
-
-Mention that Cycles 2 and 3 will be shaped around what they actually want — which leads straight into the next slide. Do **not** go into Week 3+ content or the original roadmap; that's deliberately not in this deck.
-
----
-
-## Slide 13 — Three questions for you
-**Time: 13 min**
-
-This is the diagnostic core of the call — the real reason for the session per the May 12 plan. Slow down. Let silences sit.
-
-Take the three questions in any order they like:
-1. What would you most like to be able to do by the end of this training programme?
-2. Where in Weeks 1 or 2 did you get stuck — even briefly?
-3. What's one thing we could change about how we're running this that would help?
-
-Facilitation tips:
-- Ask, then **wait.** Don't fill the silence. Government staff may be cautious about speaking first.
-- Go person by person if the group is quiet — invite each by name, gently.
-- For Q1, push softly for something concrete: "Build X", "understand Y" beats a tidy general answer.
-- For Q2 and Q3, make clear there are no wrong answers — tooling, pacing, format, what you ask of them — all fair game.
-- **Take notes.** This is the input that restructures Cycles 2 and 3. Capture it carefully.
-
-If the conversation is good and running long, let it — this is the most valuable part of the hour.
-
----
-
-## Slide 14 — Thank you
-**Time: 1 min**
-
-Close warmly. Thank them again for their honesty.
-
-Two clear next steps:
-- A short follow-up email this week summarising what we heard from them.
-- No new homework today — just the extra week to finish what they've started.
-
-Final line: small steps, taken together, are the whole point of this. End on time.
-
----
-
-## After the call — for the mentoring team
-
-- Send the promised follow-up email within a few days, summarising what was heard (Ravi's action).
-- Use the Q13 answers to decide how Cycles 2 and 3 are restructured. Weeks 3 and 4 remain in abeyance until then.
-- If only one mentee had attended, the plan was to reschedule — note attendance for the team.
+- Ravi sends the follow-up within a few days, summarizing participants' feedback.
+- Use the feedback to reshape Cycles 2–3. Weeks 3–4 remain on hold until then.
+- Record attendance. The original plan was to reschedule if only one mentee attended.

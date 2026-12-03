@@ -12,7 +12,6 @@ from routes.querypStringValidation import app as query_validation_app
 # from routes.files import app as files_app
 # from routes.handlingerrors import app as handling_errors_app
 
-
 app = FastAPI()
 
 app.include_router(basics_app, prefix="/basics", tags=["Lesson 1 Basics"])
